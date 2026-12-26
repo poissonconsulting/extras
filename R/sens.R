@@ -228,6 +228,8 @@ sens_lnorm <- function(meanlog, sdlog, sd_mult = 2) {
 #' value.
 #'
 #' @inheritParams params
+#' @param mean A strictly positive numeric scalar of the mean, as an
+#'   alternative to `rate`.
 #'
 #' @return A named list of the adjusted distribution's parameters.
 #' @family sens_dist
@@ -236,9 +238,27 @@ sens_lnorm <- function(meanlog, sdlog, sd_mult = 2) {
 #' @examples
 #' sens_exp(10, 2)
 #' sens_exp(10, 0.8)
-sens_exp <- function(rate, sd_mult = 2) {
-  chk::chk_number(rate)
-  chk::chk_gt(rate, value = 0)
+#' sens_exp(mean = 0.1, sd_mult = 2)
+sens_exp <- function(rate, sd_mult = 2, mean = NULL) {
+  if (is.null(mean)) {
+    if (missing(rate)) {
+      call <- sys.call()
+      chk::abort_chk("One of `rate` or `mean` must be specified.", call = call)
+    }
+    chk::chk_number(rate)
+    chk::chk_gt(rate, value = 0)
+  } else {
+    if (!missing(rate)) {
+      call <- sys.call()
+      chk::abort_chk(
+        "`rate` and `mean` cannot both be specified.",
+        call = call
+      )
+    }
+    chk::chk_number(mean)
+    chk::chk_gt(mean, value = 0)
+    rate <- exp_rate(rate, mean, missing(rate))
+  }
   chk::chk_number(sd_mult)
   chk::chk_gt(sd_mult, value = 0)
 

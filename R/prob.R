@@ -17,6 +17,8 @@ prob_beta <- function(x, alpha = 1, beta = 1) {
 #'
 #' @inheritParams params
 #' @param x A numeric vector of quantiles.
+#' @param mean A non-negative numeric vector of means, as an alternative to
+#'   `rate`.
 #'
 #' @return An numeric vector of the corresponding probabilities.
 #' @family prob_dist
@@ -24,7 +26,9 @@ prob_beta <- function(x, alpha = 1, beta = 1) {
 #'
 #' @examples
 #' prob_exp(c(0, 1, 2), 2)
-prob_exp <- function(x, rate = 1) {
+#' prob_exp(c(0, 1, 2), mean = 0.5)
+prob_exp <- function(x, rate = 1, mean = NULL) {
+  rate <- exp_rate(rate, mean, missing(rate))
   stats::pexp(q = x, rate = rate)
 }
 

@@ -18,6 +18,16 @@ test_that("quant_exp", {
   expect_equal(quant_exp(0.5, 2), qexp(0.5, 2))
   expect_equal(quant_exp(0.5, 2), 0.346573590279973)
   expect_equal(prob_exp(quant_exp(0.7, 2), 2), 0.7)
+  expect_identical(quant_exp(0.5, mean = 0.5), quant_exp(0.5, rate = 2))
+  expect_identical(quant_exp(0.5, mean = numeric(0)), numeric(0))
+  expect_identical(quant_exp(0.5, mean = NA), NA_real_)
+  expect_identical(
+    quant_exp(0.5, rate = 2, mean = NULL),
+    quant_exp(0.5, rate = 2)
+  )
+  expect_chk_error(quant_exp(0.5, rate = 2, mean = 0.5))
+  expect_chk_error(quant_exp(0.5, rate = 1, mean = 0.5))
+  expect_chk_error(quant_exp(0.5, 2, mean = 0.5))
 })
 
 test_that("quant_unif", {

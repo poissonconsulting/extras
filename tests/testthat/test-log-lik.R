@@ -114,6 +114,16 @@ test_that("log_lik_exp", {
   expect_equal(log_lik_exp(1, 1 / 2), -1.19314718055995)
 
   expect_identical(log_lik_exp(1, 1 / 2), dexp(1, 1 / 2, log = TRUE))
+  expect_identical(log_lik_exp(1, mean = 2), log_lik_exp(1, rate = 1 / 2))
+  expect_identical(log_lik_exp(1, mean = numeric(0)), numeric(0))
+  expect_identical(log_lik_exp(1, mean = NA), NA_real_)
+  expect_identical(
+    log_lik_exp(1, rate = 2, mean = NULL),
+    log_lik_exp(1, rate = 2)
+  )
+  expect_chk_error(log_lik_exp(1, rate = 2, mean = 0.5))
+  expect_chk_error(log_lik_exp(1, rate = 1, mean = 0.5))
+  expect_chk_error(log_lik_exp(1, 2, mean = 0.5))
 })
 
 test_that("log_lik_exp truncated", {
@@ -133,6 +143,10 @@ test_that("log_lik_exp truncated", {
   expect_equal(
     log_lik_exp(c(1, 1.5), c(2, 1), tlower = 0.5, tupper = 2),
     c(-0.255783638497353, -0.747517541074546)
+  )
+  expect_equal(
+    log_lik_exp(c(1, 1.5), mean = c(0.5, 1), tlower = 0.5, tupper = 2),
+    log_lik_exp(c(1, 1.5), c(2, 1), tlower = 0.5, tupper = 2)
   )
   expect_equal(log_lik_exp(1, 2, tlower = 0), log_lik_exp(1, 2))
 })
