@@ -90,3 +90,15 @@ multinom_row_na <- function(size, prob, group, groups = multinom_split(group)) {
   }
   result
 }
+
+# Resolves the exponential rate from either `rate` or `mean`, erroring when both
+# are user-specified.
+exp_rate <- function(rate, mean, rate_missing) {
+  if (!is.null(mean)) {
+    if (!rate_missing) {
+      chk::abort_chk("`rate` and `mean` cannot both be specified.")
+    }
+    return(1 / mean)
+  }
+  rate
+}

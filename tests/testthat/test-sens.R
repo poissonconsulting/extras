@@ -591,6 +591,48 @@ test_that("sens_exp errors with negative sd_mult", {
   )
 })
 
+test_that("sens_exp accepts mean instead of rate", {
+  expect_identical(
+    sens_exp(mean = 0.5, sd_mult = 2),
+    sens_exp(rate = 2, sd_mult = 2)
+  )
+  expect_identical(
+    sens_exp(rate = 2, sd_mult = 2, mean = NULL),
+    sens_exp(rate = 2, sd_mult = 2)
+  )
+})
+
+test_that("sens_exp errors when both rate and mean or neither are specified", {
+  expect_chk_error(sens_exp(rate = 2, mean = 0.5))
+  expect_chk_error(sens_exp(2, mean = 0.5))
+  expect_chk_error(sens_exp(rate = NULL, mean = 0.5))
+  expect_chk_error(sens_exp(mean = NULL))
+  expect_chk_error(sens_exp())
+})
+
+test_that("sens_exp errors with invalid mean", {
+  expect_chk_error(sens_exp(mean = numeric(0)))
+  expect_chk_error(sens_exp(mean = 10:13))
+  expect_chk_error(sens_exp(mean = "ten"))
+  expect_chk_error(sens_exp(mean = NA))
+  expect_chk_error(sens_exp(mean = -1))
+  expect_chk_error(sens_exp(mean = 0))
+})
+
+test_that("sens_exp validation errors report sens_exp as error call", {
+  for (expr in list(
+    quote(sens_exp(rate = NA)),
+    quote(sens_exp(rate = -1)),
+    quote(sens_exp(mean = NA)),
+    quote(sens_exp(mean = -1)),
+    quote(sens_exp()),
+    quote(sens_exp(rate = 2, mean = 0.5))
+  )) {
+    err <- expect_chk_error(eval(expr))
+    expect_identical(conditionCall(err)[[1]], quote(sens_exp))
+  }
+})
+
 # skew normal ----
 test_that("sens_skewnorm returns a numeric vector of length 3 with correct names", {
   skip_if_not_installed("sn")

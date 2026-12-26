@@ -257,6 +257,8 @@ quant_student <- function(x, mean = 0, sd = 1, theta = 0) {
 #'
 #' @inheritParams params
 #' @param x A numeric vector of probabilities.
+#' @param mean A non-negative numeric vector of means, as an alternative to
+#'   `rate`.
 #'
 #' @return An numeric vector of the corresponding quantiles.
 #' @family quant_dist
@@ -264,7 +266,9 @@ quant_student <- function(x, mean = 0, sd = 1, theta = 0) {
 #'
 #' @examples
 #' quant_exp(c(0.1, 0.4, 0.6), 2)
-quant_exp <- function(x, rate = 1) {
+#' quant_exp(c(0.1, 0.4, 0.6), mean = 0.5)
+quant_exp <- function(x, rate = 1, mean = NULL) {
+  rate <- exp_rate(rate, mean, missing(rate))
   stats::qexp(p = x, rate = rate)
 }
 

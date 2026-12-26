@@ -4,12 +4,15 @@
 \alias{quant_exp}
 \title{Exponential Quantile Function}
 \usage{
-quant_exp(x, rate = 1)
+quant_exp(x, rate = 1, mean = NULL)
 }
 \arguments{
 \item{x}{A numeric vector of probabilities.}
 
 \item{rate}{A non-negative numeric vector of rate.}
+
+\item{mean}{A non-negative numeric vector of means, as an alternative to
+\code{rate}.}
 }
 \value{
 An numeric vector of the corresponding quantiles.
@@ -19,6 +22,7 @@ Exponential Quantile Function
 }
 \examples{
 quant_exp(c(0.1, 0.4, 0.6), 2)
+quant_exp(c(0.1, 0.4, 0.6), mean = 0.5)
 }
 \seealso{
 Other quant_dist:

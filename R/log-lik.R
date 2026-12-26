@@ -228,10 +228,12 @@ log_lik_binom <- function(x, size = 1, prob = 0.5, tlower = 0, tupper = Inf) {
 
 #' Exponential Log-Likelihood
 #'
-#' The exponential distribution is parameterized in terms of the rate.
+#' The exponential distribution is parameterized in terms of the rate or mean.
 #'
 #' @inheritParams params
 #' @param x A non-negative numeric vector of values.
+#' @param mean A non-negative numeric vector of means, as an alternative to
+#'   `rate`.
 #'
 #' @return A numeric vector of the corresponding log-likelihoods.
 #' @family log_lik_dist
@@ -239,7 +241,9 @@ log_lik_binom <- function(x, size = 1, prob = 0.5, tlower = 0, tupper = Inf) {
 #'
 #' @examples
 #' log_lik_exp(c(0, 1, 2), 2)
-log_lik_exp <- function(x, rate = 1, tlower = 0, tupper = Inf) {
+#' log_lik_exp(c(0, 1, 2), mean = 0.5)
+log_lik_exp <- function(x, rate = 1, tlower = 0, tupper = Inf, mean = NULL) {
+  rate <- exp_rate(rate, mean, missing(rate))
   log_lik <- stats::dexp(x, rate = rate, log = TRUE)
   if (!length(tlower) || !length(tupper)) {
     return(numeric(0))

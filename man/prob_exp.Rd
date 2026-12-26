@@ -4,12 +4,15 @@
 \alias{prob_exp}
 \title{Exponential Cumulative Distribution Function}
 \usage{
-prob_exp(x, rate = 1)
+prob_exp(x, rate = 1, mean = NULL)
 }
 \arguments{
 \item{x}{A numeric vector of quantiles.}
 
 \item{rate}{A non-negative numeric vector of rate.}
+
+\item{mean}{A non-negative numeric vector of means, as an alternative to
+\code{rate}.}
 }
 \value{
 An numeric vector of the corresponding probabilities.
@@ -19,6 +22,7 @@ Exponential Cumulative Distribution Function
 }
 \examples{
 prob_exp(c(0, 1, 2), 2)
+prob_exp(c(0, 1, 2), mean = 0.5)
 }
 \seealso{
 Other prob_dist:

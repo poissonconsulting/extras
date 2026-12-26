@@ -4,7 +4,7 @@
 \alias{log_lik_exp}
 \title{Exponential Log-Likelihood}
 \usage{
-log_lik_exp(x, rate = 1, tlower = 0, tupper = Inf)
+log_lik_exp(x, rate = 1, tlower = 0, tupper = Inf, mean = NULL)
 }
 \arguments{
 \item{x}{A non-negative numeric vector of values.}
@@ -14,15 +14,19 @@ log_lik_exp(x, rate = 1, tlower = 0, tupper = Inf)
 \item{tlower}{A numeric vector of the lower truncation point.}
 
 \item{tupper}{A numeric vector of the upper truncation point.}
+
+\item{mean}{A non-negative numeric vector of means, as an alternative to
+\code{rate}.}
 }
 \value{
 A numeric vector of the corresponding log-likelihoods.
 }
 \description{
-The exponential distribution is parameterized in terms of the rate.
+The exponential distribution is parameterized in terms of the rate or mean.
 }
 \examples{
 log_lik_exp(c(0, 1, 2), 2)
+log_lik_exp(c(0, 1, 2), mean = 0.5)
 }
 \seealso{
 Other log_lik_dist:

@@ -4,13 +4,16 @@
 \alias{sens_exp}
 \title{Adjust Exponential Distribution Parameters for Sensitivity Analyses}
 \usage{
-sens_exp(rate, sd_mult = 2)
+sens_exp(rate, sd_mult = 2, mean = NULL)
 }
 \arguments{
 \item{rate}{A non-negative numeric vector of rate.}
 
 \item{sd_mult}{A non-negative multiplier on the standard deviation of the
 distribution.}
+
+\item{mean}{A strictly positive numeric scalar of the mean, as an
+alternative to \code{rate}.}
 }
 \value{
 A named list of the adjusted distribution's parameters.
@@ -24,6 +27,7 @@ value.
 \examples{
 sens_exp(10, 2)
 sens_exp(10, 0.8)
+sens_exp(mean = 0.1, sd_mult = 2)
 }
 \seealso{
 Other sens_dist:

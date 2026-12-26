@@ -16,6 +16,13 @@ test_that("prob_exp", {
   expect_equal(prob_exp(Inf), 1)
   expect_equal(prob_exp(1, 2), pexp(1, 2))
   expect_equal(prob_exp(1, 2), 0.864664716763387)
+  expect_identical(prob_exp(1, mean = 0.5), prob_exp(1, rate = 2))
+  expect_identical(prob_exp(1, mean = numeric(0)), numeric(0))
+  expect_identical(prob_exp(1, mean = NA), NA_real_)
+  expect_identical(prob_exp(1, rate = 2, mean = NULL), prob_exp(1, rate = 2))
+  expect_chk_error(prob_exp(1, rate = 2, mean = 0.5))
+  expect_chk_error(prob_exp(1, rate = 1, mean = 0.5))
+  expect_chk_error(prob_exp(1, 2, mean = 0.5))
 })
 
 test_that("prob_unif", {
